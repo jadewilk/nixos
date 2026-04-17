@@ -114,6 +114,8 @@ in
             DNS = dns4;
             EmitNTP = "yes";
             NTP = routerIp;
+            EmitDomain = "yes";
+            Domain = config.networking.fqdn;
             PoolOffset = 100;
             ServerAddress = "${routerIp}/16";
             UplinkInterface = config.homelab.router.devices.uplink;
@@ -139,6 +141,30 @@ in
           dhcpPrefixDelegationConfig.UplinkInterface = uplink;
         };
       };
+    };
+
+    environment.etc.sync-leases-to-forwards = {
+      text = ''
+        #! /usr/bin/env nix
+        #! nix shell nixpkgs#python314 --command python
+      '';
+      mode = "0600";
+    };
+
+    systemd.paths.sync-leases-with-unbound-forwards = {
+      wantedBy = [ "multi-user.target" ];
+      description = "create/remove forward for each lease";
+      pathConfig = {
+        PathChanged = /var/lib/systemd/network/dhcp-server-lease/${lan};
+      };
+    };
+    systemd.services.sync-leases-with-unbound-forwards = {
+      serviceConfig = {
+        Restart = "on-failure";
+      };
+      script = ''
+
+      '';
     };
 
     networking.nftables.tables = {
