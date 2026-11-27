@@ -51,23 +51,42 @@ let
   unifiControllerIp = "192.168.1.3";
   unifiNetworkShimIp = "192.168.1.4";
 
+  # borrowed from https://github.com/unihosted/unifi-os-server-docker/blob/c53d38166c410672f2217efe67b13f35a1d2af95/uos-entrypoint.sh
+  # but modified for nix
+  unifiSystemPropertiesPath = "/data/unifi/data/system.properties";
+  setUnifiProperty = key: value: ''
+    if [[ $(grep -c "^${key}=" "${unifiSystemPropertiesPath}") -ne 0 ]]
+    then
+        printf "UnifiProperties: Setting ${key} to ${value}\n"
+        sed -i "s|^${key}=.*|${key}=${value}|" "${unifiSystemPropertiesPath}"
+    else
+        printf "UnifiProperties: appending ${key}=${value}\n"
+        echo "${key}=${value}" >> "${unifiSystemPropertiesPath}"
+    fi
+  '';
   # see https://github.com/unihosted/unifi-os-server-docker/blob/91144ab74f2703b4713d22cc882303f37a71b72d/uos-entrypoint.sh#L216
   entryPointScript = pkgs.writeScript "entrypoint.sh" ''
     #!/bin/bash
+
+    printf "\n\n=== RUNNING STARTUP ENTRYPOINT SCRIPT ===\n\n\n"
 
     # Ensure dpkg persistent directories exist
     source /etc/os-release
     if [ ! -f "/persistent/dpkg/$VERSION_CODENAME/actions" ]; then
       mkdir -p /persistent/dpkg/$VERSION_CODENAME/actions
     else
-      printf "$VERSION_CODENAME actions directory already exists"
+      printf "$VERSION_CODENAME actions directory already exists\n"
     fi
     if [ ! -f "/persistent/dpkg/$VERSION_CODENAME/packages" ]; then
       mkdir -p /persistent/dpkg/$VERSION_CODENAME/packages
     else
-      printf "$VERSION_CODENAME packages directory already exists"
+      printf "$VERSION_CODENAME packages directory already exists\n"
     fi
 
+    # ensure that the controller ip is set - otherwise device adoption will fail and devices will adoption loop.
+    # this doesnt not appear to get backed up? and uses loopback ip by default...
+    # set on each start to ensure it is set + correct
+    ${setUnifiProperty "system_ip" unifiControllerIp}
 
     DATA_DIR="/data"
 
@@ -78,7 +97,7 @@ let
         echo "Generated UOS_UUID=$UOS_UUID"
         echo "$UOS_UUID" > $DATA_DIR/uos_uuid
     else
-        printf "Using exising stored UUID $(cat $DATA_DIR/uos_uuid)"
+        printf "Using exising stored UUID $(cat $DATA_DIR/uos_uuid)\n"
         UOS_UUID=$(cat $DATA_DIR/uos_uuid)
     fi
 
@@ -107,7 +126,7 @@ let
 
     PGDATA="/data/postgresql"
     if [ -d "$PGDATA" ]; then
-        printf "Setting PostgreSQL permissions"
+        printf "Setting PostgreSQL permissions\n"
         chown -R postgres:postgres "$PGDATA"
         find "$PGDATA" -type d -exec chmod 755 {} \;
         find "$PGDATA" -type f -exec chmod 644 {} \;
@@ -131,6 +150,8 @@ let
         done
         exec journalctl -f --no-hostname -o short >&3 2>&3
     ) &
+
+    printf "\n\n=== STARTUP ENTRYPOINT SCRIPT COMPLETE ===\n\n\n"
 
     exec /sbin/init
   '';
@@ -183,9 +204,6 @@ in
       "/var/lib/journal" = [ ];
       "/var/opt/unifi/tmp" = [ "size=64m" ];
       "/data/unifi-core/config/http" = [ ];
-    };
-    environment = {
-      UOS_SYSTEM_IP = unifiControllerIp;
     };
   };
 
