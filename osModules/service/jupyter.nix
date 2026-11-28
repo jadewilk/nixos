@@ -120,47 +120,47 @@ in
               logo32 = "${env}/${env.sitePackages}/ipykernel/resources/logo-32x32.png";
               logo64 = "${env}/${env.sitePackages}/ipykernel/resources/logo-64x64.png";
             };
-          haskell =
-            let
-              # hpkgs = pkgs.haskell.packages.ghc910;
-              # env = (
-              #   hpkgs.shellFor {
-              #     packages = p: [ ];
+          # haskell =
+          #   let
+          # hpkgs = pkgs.haskell.packages.ghc910;
+          # env = (
+          #   hpkgs.shellFor {
+          #     packages = p: [ ];
 
-              #     withHoogle = true;
-              #     nativeBuildInputs = with hpkgs; [
-              #       cabal-install
-              #       haskell-language-server
-              #       cabal-gild
-              #     ];
-              #   }
-              # );
-              env = (
-                pkgs.haskell.packages.ghc910.ghcWithPackages (
-                  p: with p; [
-                    cabal-install
-                    haskell-language-server
-                    cabal-gild
-                    ihaskell
-                  ]
-                )
-              );
-            in
-            {
-              displayName = "Haskell with ghc910";
-              argv = [
-                "${lib.getExe pkgs.haskell.packages.ghc910.ihaskell}"
-                "kernel"
-                "{connection_file}"
-                "--ghclib"
-                "${env}/lib/${env.name}/lib"
-                "+RTS"
-                "-M3g"
-                "-N2"
-                "-RTS"
-              ];
-              language = "haskell";
-            };
+          #     withHoogle = true;
+          #     nativeBuildInputs = with hpkgs; [
+          #       cabal-install
+          #       haskell-language-server
+          #       cabal-gild
+          #     ];
+          #   }
+          # );
+          #   env = (
+          #     pkgs.haskell.packages.ghc910.ghcWithPackages (
+          #       p: with p; [
+          #         cabal-install
+          #         haskell-language-server
+          #         cabal-gild
+          #         ihaskell
+          #       ]
+          #     )
+          #   );
+          # in
+          # {
+          #   displayName = "Haskell with ghc910";
+          #   argv = [
+          #     "${lib.getExe pkgs.haskell.packages.ghc910.ihaskell}"
+          #     "kernel"
+          #     "{connection_file}"
+          #     "--ghclib"
+          #     "${env}/lib/${env.name}/lib"
+          #     "+RTS"
+          #     "-M3g"
+          #     "-N2"
+          #     "-RTS"
+          #   ];
+          #   language = "haskell";
+          # };
         };
     };
 
