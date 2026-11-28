@@ -7,5 +7,7 @@
     bruno
     darcs
     mdcat
+    asciidoctor-with-extensions
+    svgo
   ];
 }
