@@ -99,6 +99,8 @@ in
 
         hostnames.remove = [
           "(.*\\.)?geeksforgeeks.org$"
+          "(.*\\.)?w3schools.com$"
+          "(.*\\.)?.ai$"
         ];
 
         hostnames.replace = {
