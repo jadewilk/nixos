@@ -14,4 +14,8 @@
       mangohud
     ];
   };
+  environment.systemPackages = with pkgs; [
+    # for proton-ge
+    asdf-vm
+  ];
 }
