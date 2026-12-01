@@ -52,6 +52,8 @@ in
         };
         init = {
           defaultBranch = "main";
+          defaultObjectFormat = "sha256";
+          defaultRefFormat = "reftable";
         };
         interactive = {
           diffFilters = "${lib.getExe pkgs.diff-so-fancy} --patch";
