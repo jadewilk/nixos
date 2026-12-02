@@ -40,6 +40,7 @@ in
       after = [ "network-online.target" ];
       wants = [ "network-online.target" ];
       serviceConfig = {
+        Restart = "always";
         User = "none";
         Group = "none";
         DynamicUser = true;
