@@ -5,21 +5,20 @@
   ...
 }:
 let
-  fetchImage =
-    url:
+  url = "https://fw-download.ubnt.com/data/unifi-os-server/e092-linux-x64-6.0.24-505c8a4f-4ea0-58f5-8d6b-51c934151388.24-x64";
+  hash = "sha256-UhtbpMYnrYpn6EenvJNZJ9uYiSwvkxiKj4j4A98cvNQ=";
+  imageFile =
     pkgs.runCommand "image.tar"
       {
         src = pkgs.fetchurl {
-          inherit url;
-          hash = "sha256-+RjV3QFdzaT8uxzuX0iooCmivF2IXtMRTNm5g8cZlac=";
+          inherit url hash;
         };
       }
       ''
         ${pkgs.unzip}/bin/unzip -p $src image.tar > $out || (($?==1))
       '';
-  version = "6.0.21";
+  version = "6.0.24";
   arch = "linux-x64";
-  imageFile = fetchImage "https://fw-download.ubnt.com/data/unifi-os-server/37c2-linux-x64-6.0.21-f1a1e11d-30fa-4687-94b1-07229690ad6a.21-x64";
   image = "oci-archive:${imageFile}";
 
   stateDirectory = "/var/lib/uosserver";
