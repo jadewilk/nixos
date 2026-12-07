@@ -88,10 +88,22 @@ in
     };
   };
 
-  networking.domains.subDomains.${config.networking.fqdn} = {
-    a.data = "158.173.146.38";
-    aaaa.data = "2a11:2646:1005:1:eaea:6aff:fe93:e61d";
-  };
+  networking.domains.subDomains =
+    let
+      primary = {
+        a.data = "158.173.146.38";
+        aaaa.data = "2a11:2646:1005:1:eaea:6aff:fe93:e61d";
+      };
+      secondary = {
+        a.data = "188.29.205.199";
+        aaaa.data = "fd6c:6d6:f5f3:f700:eaea:6aff:fe93:e61e";
+      };
+    in
+    {
+      ${config.networking.fqdn} = primary;
+      "1.${config.networking.fqdn}" = primary;
+      "2.${config.networking.fqdn}" = secondary;
+    };
 
   homelab = {
     hostname = config.networking.fqdn;
