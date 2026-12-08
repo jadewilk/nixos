@@ -4,7 +4,11 @@
   ...
 }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+
+    ../../osModules/services/forgejo
+  ];
 
   networking.hostId = "9e09d7d7"; # needed for zfs
 
