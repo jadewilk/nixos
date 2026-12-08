@@ -6,7 +6,7 @@
 }:
 let
   domain = "git.${config.homelab.tld}";
-  sshAddr = ":22";
+  sshAddr = ":22422";
   httpAddr = ":23433";
 in
 {
@@ -30,7 +30,7 @@ in
       aaaa.data = config.networking.domains.subDomains.${config.networking.fqdn}.aaaa.data;
     };
 
-    networking.firewall.interfaces.${config.homelab.routing.interfaces.lan}.allowedTCPPorts = [ 22 ];
+    networking.firewall.interfaces.${config.homelab.routing.interfaces.lan}.allowedTCPPorts = [ 22422 ];
 
     systemd.services.soft-serve = {
       path = with pkgs; [ openssh ];

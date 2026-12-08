@@ -12,11 +12,11 @@
         IdentitiesOnly yes
 
       Host *.region.fogbox.uk
-        Port 22420
         IdentitiesOnly yes
 
       Host git.fogbox.uk
         IdentitiesOnly yes
+        Port 22422
 
       Host github.com
         IdentitiesOnly yes
