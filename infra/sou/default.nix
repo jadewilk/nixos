@@ -4,7 +4,11 @@
   ...
 }:
 {
-  imports = [ ./hardware-configuration.nix ];
+  imports = [
+    ./hardware-configuration.nix
+
+    ../../osModules/services/forgejo
+  ];
 
   networking.hostId = "9e09d7d7"; # needed for zfs
 
@@ -85,7 +89,6 @@
       };
       email.enable = true;
       mastodon.enable = true; # needs stateDir fix
-      soft-serve.enable = true; # needs stateDir fix
       searxng.enable = true;
       jellyfin.enable = true;
       ntfy.enable = true;
