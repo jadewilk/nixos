@@ -47,7 +47,7 @@ let
       PriorityQueueingPreset = "diffserv8";
     };
 
-    linkConfig.RequiredForOnline = "no";
+    linkConfig.RequiredForOnline = "yes";
   };
 
   uplinkInterfaceAttrsList = lib.imap1 (
