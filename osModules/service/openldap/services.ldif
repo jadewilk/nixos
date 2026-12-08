@@ -12,26 +12,12 @@ mail: subsystem@services.fogbox.uk
 sn: mail
 cn: mail
 
-dn: uid=opnsense,ou=users,dc=ldap,dc=fogbox,dc=uk
-objectClass: inetOrgPerson
-uid: opnsense
-mail: opnsense@services.fogbox.uk
-sn: opnsense
-cn: opnsense
-
 dn: uid=vaultwarden,ou=users,dc=ldap,dc=fogbox,dc=uk
 objectClass: inetOrgPerson
 uid: vaultwarden
 mail: vaultwarden@services.fogbox.uk
 sn: vaultwarden
 cn: vaultwarden
-
-dn: uid=kuma,ou=users,dc=ldap,dc=fogbox,dc=uk
-objectClass: inetOrgPerson
-uid: kuma
-mail: status@services.fogbox.uk
-sn: kuma
-cn: kuma
 
 dn: uid=grafana,ou=users,dc=ldap,dc=fogbox,dc=uk
 objectClass: inetOrgPerson
@@ -47,13 +33,6 @@ mail: mastodon@services.fogbox.uk
 sn: mastodon
 cn: mastodon
 
-dn: uid=forgejo,ou=users,dc=ldap,dc=fogbox,dc=uk
-objectclass: inetorgperson
-uid: forgejo
-mail: forgejo@services.fogbox.uk
-sn: forgejo
-cn: forgejo
-
 dn: uid=zfs,ou=users,dc=ldap,dc=fogbox,dc=uk
 objectClass: inetOrgPerson
 uid: zfs
@@ -68,3 +47,9 @@ mail: push@services.fogbox.uk
 sn: ntfy
 cn: ntfy
 
+dn: uid=versioncontrol,ou=users,dc=ldap,dc=fogbox,dc=uk
+objectClass: inetOrgPerson
+uid: versioncontrol
+mail: versioncontrol@services.fogbox.uk
+sn: versioncontrol
+cn: versioncontrol

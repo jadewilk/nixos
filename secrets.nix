@@ -67,9 +67,7 @@ in
   ${s "mastodon/priv"}.publicKeys = servers;
   ${s "mastodon/otpSec"}.publicKeys = servers;
   ${s "mastodon/secBase"}.publicKeys = servers;
-  # forgejo
-  ${s "forgejo/smtp"}.publicKeys = servers;
-  ${s "forgejo/runner_tok"}.publicKeys = servers;
+
   ${s "searxng/sec"}.publicKeys = servers;
   # msmtp passwords
   ${s "msmtp/zedPwd"}.publicKeys = servers;
@@ -109,4 +107,7 @@ in
   # pulse-agent
   ${s "pulse-agent/rdg"}.publicKeys = servers ++ workstations;
   ${s "pulse-agent/sou"}.publicKeys = servers;
+
+  # forgejo
+  ${s "forgejo/mailer"}.publicKeys = servers;
 }
