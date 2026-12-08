@@ -130,7 +130,9 @@ in
       };
     };
 
-    security.acme.certs."${ldapname}" = { };
+    security.acme.certs."${ldapname}" = {
+      reloadServices = [ "openldap" ];
+    };
 
     networking.firewall.interfaces.${config.homelab.routing.interfaces.lan}.allowedTCPPorts = [
       389
