@@ -11,7 +11,10 @@ let
     bottom.enable = true;
     bat.enable = true;
     carapace.enable = true;
-    git.enable = true;
+    git = {
+      enable = true;
+      inherit interactive;
+    };
     ssh.enable = true;
     nix.enable = true;
     direnv.enable = true;

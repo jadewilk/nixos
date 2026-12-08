@@ -10,6 +10,10 @@ in
 {
   options.localDef.programs.git = {
     enable = lib.mkEnableOption "git";
+    interactive = lib.mkOption {
+      type = lib.types.bool;
+      default = false;
+    };
     name = lib.mkOption {
       type = lib.types.str;
       default = "Jade Wilk";
@@ -38,7 +42,7 @@ in
           rhh = "reset HEAD --hard";
         };
         commit = {
-          gpgSign = true;
+          gpgSign = lib.mkIf cfg.interactive true;
         };
         core = {
           editor = lib.getExe pkgs.helix;
@@ -68,10 +72,11 @@ in
           enabled = true;
         };
         tag = {
-          gpgSign = true;
+          gpgSign = lib.mkIf cfg.interactive true;
         };
         user = {
-          inherit (cfg) name email signingKey;
+          inherit (cfg) name email;
+          signingKey = lib.mkIf cfg.interactive cfg.signingKey;
         };
       };
     };
