@@ -25,6 +25,8 @@ let
   wildcardRecords = builtins.filter (lib.hasPrefix "*.") dnsDomains;
   localZoneDomains = map (lib.removePrefix "*.") wildcardRecords;
   localZone = map (host: "\"${host}\" redirect") localZoneDomains;
+
+  adguardhomePort = 5353;
 in
 {
   options.homelab.dns = {
@@ -43,7 +45,7 @@ in
       allowedTCPPorts = [
         53
         9153
-        config.services.adguardhome.port
+        adguardhomePort
       ];
       allowedUDPPorts = [
         53
@@ -134,10 +136,10 @@ in
     };
     services.adguardhome = {
       enable = true;
-      port = 5353;
-      host = cfg.ip4;
       mutableSettings = false;
       settings = {
+        http.address = "${cfg.ip4}:${builtins.toString adguardhomePort}";
+
         dns =
           let
             port = builtins.toString config.services.unbound.settings.server.port;

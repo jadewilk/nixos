@@ -6,7 +6,6 @@
 }:
 let
   domain = "cache.${config.homelab.tld}";
-  credPath = "/run/credentials/harmonia.service";
 in
 {
   options.homelab.nix.harmonia.enable = lib.mkOption {
@@ -19,12 +18,9 @@ in
   };
 
   config = lib.mkIf config.homelab.nix.harmonia.enable {
+    age.secrets.harmonia.file = ../../../secrets/harmonia.age;
 
-    age.secrets.harmonia = {
-      file = ../../../secrets/harmonia.age;
-      owner = "harmonia";
-    };
-    services.harmonia = {
+    services.harmonia.cache = {
       enable = true;
       signKeyPaths = [
         config.age.secrets.harmonia.path

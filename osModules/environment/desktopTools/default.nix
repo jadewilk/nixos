@@ -15,7 +15,7 @@
     libreoffice
     pavucontrol
     powertop
-    nvtopPackages.full
+    nvtop
     baobab
     libva-utils
     gnome-system-monitor
