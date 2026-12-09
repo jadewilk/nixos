@@ -14,7 +14,10 @@ in
     ./hardware-configuration.nix
 
     ../../osModules/services/unifi-os
+    ../../osModules/services/harmonia
   ];
+
+  localDef.services.harmonia.ageFile = ../../secrets/harmonia/rdg.age;
 
   networking.hostId = "e9b36049";
 

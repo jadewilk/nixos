@@ -8,7 +8,10 @@
     ./hardware-configuration.nix
 
     ../../osModules/services/forgejo
+    ../../osModules/services/harmonia
   ];
+
+  localDef.services.harmonia.ageFile = ../../secrets/harmonia/sou.age;
 
   networking.hostId = "9e09d7d7"; # needed for zfs
 
@@ -97,8 +100,6 @@
       # oauth2proxy.enable = true;
     };
   };
-
-  homelab.nix.harmonia.enable = true;
 
   homelab.games = {
     # Needs statedir option fix /var/lib/factorio

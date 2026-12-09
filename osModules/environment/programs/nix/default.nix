@@ -28,8 +28,14 @@
       ];
       auto-optimise-store = true;
       trusted-users = [ "philip" ];
-      substituters = [ "https://cache.fogbox.uk" ];
-      trusted-public-keys = [ "cache.fogbox.uk:lwlsX4TZdJXQzfqTWRMf/I8xTlR/i+B5RTkD2BQhzdA=" ];
+      substituters = [
+        "https://cache.rdg.uk.region.fogbox.uk"
+        "https://cache.sou.uk.region.fogbox.uk"
+      ];
+      trusted-public-keys = [
+        "cache.rdg.uk.region.fogbox.uk:1W1a9niT7Q2Y87ccGLWMEApflCrM52LTSnayA+uQCd0="
+        "cache.sou.uk.region.fogbox.uk:SoPVblkJzi/SVTcsoAMUGoKUqTCsUT9arxv18iKncC0="
+      ];
       http3 = true;
     };
     gc = {

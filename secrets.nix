@@ -110,4 +110,8 @@ in
 
   # forgejo
   ${s "forgejo/mailer"}.publicKeys = servers;
+
+  # harmonia
+  ${s "harmonia/sou"}.publicKeys = [ sou ];
+  ${s "harmonia/rdg"}.publicKeys = [ rdg ];
 }
