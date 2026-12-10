@@ -104,7 +104,7 @@ in
           num-queries-per-thread = 4096;
 
           serve-expired = true;
-          serve-expired-ttl = 86400; # seconds
+          serve-expired-ttl = 3600; # seconds
           serve-expired-ttl-reset = false;
           serve-expired-client-timeout = 0;
 
