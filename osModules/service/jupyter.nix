@@ -86,6 +86,8 @@ in
               tensorflow
               keras
               mlxtend
+              torch
+              torchvision
               # imbalanced-learn
               graphviz
               pydot

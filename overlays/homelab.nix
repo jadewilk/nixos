@@ -24,11 +24,13 @@
       python313 = prev.python313.override {
         packageOverrides = pFinal: pPrev: {
           mlxtend = prev.python313.pkgs.callPackage ./mlxtend { };
+          torch = (prev.python313.pkgs.torch.override { vulkanSupport = true; });
         };
       };
       python314 = prev.python314.override {
         packageOverrides = pFinal: pPrev: {
           mlxtend = prev.python314.pkgs.callPackage ./mlxtend { };
+          torch = (prev.python313.pkgs.torch.override { vulkanSupport = true; });
         };
       };
     })
