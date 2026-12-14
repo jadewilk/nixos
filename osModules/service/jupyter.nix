@@ -88,7 +88,7 @@ in
               mlxtend
               torch
               torchvision
-              # imbalanced-learn
+              imbalanced-learn
               graphviz
               pydot
               # gymnasium
