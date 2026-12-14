@@ -84,7 +84,7 @@ in
               pyquerylist
               statsmodels
               tensorflow
-              keras
+              # keras
               mlxtend
               torch
               torchvision
