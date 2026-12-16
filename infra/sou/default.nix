@@ -9,9 +9,11 @@
 
     ../../osModules/services/forgejo
     ../../osModules/services/harmonia
+    ../../osModules/services/nextcloud
   ];
 
   localDef.services.harmonia.ageFile = ../../secrets/harmonia/sou.age;
+  localDef.services.nextcloud.domain = "cloud.${config.homelab.tld}";
 
   networking.hostId = "9e09d7d7"; # needed for zfs
 
@@ -78,10 +80,6 @@
     services = {
       nginx.enable = true;
       jupyterhub.enable = true;
-      # nextcloud = {
-      # enable = true;
-      # domain = "cloud.${config.homelab.tld}";
-      # };
       navidrome.enable = true;
       openldap.enable = true; # needs stateDir fix
       vaultwarden.enable = true; # needs stateDir fix, /var/lib/vaultwarden
@@ -96,8 +94,6 @@
       jellyfin.enable = true;
       ntfy.enable = true;
       mollysocket.enable = true;
-      # radicale.enable = true;
-      # oauth2proxy.enable = true;
     };
   };
 
