@@ -20,7 +20,7 @@ in
       enable = true;
       extraConfig =
         let
-          idm_domain = "https://testing-idm.fogbox.uk";
+          idm_domain = "https://idm.fogbox.uk";
         in
         ''
           c.Spawner.http_timeout = 60
@@ -39,8 +39,8 @@ in
           c.GenericOAuthenticator.auth_state_groups_key = 'oauth_user.groups'
           c.GenericOAuthenticator.username_claim = 'preferred_username'
           c.GenericOAuthenticator.manage_groups = True
-          c.GenericOAuthenticator.allowed_groups = { 'idm_all_persons@testing-idm.fogbox.uk' }
-          c.GenericOAuthenticator.admin_groups = { 'idm_people_admins@testing-idm.fogbox.uk' }
+          c.GenericOAuthenticator.allowed_groups = { 'idm_all_persons@idm.fogbox.uk' }
+          c.GenericOAuthenticator.admin_groups = { 'idm_people_admins@idm.fogbox.uk' }
         '';
       jupyterhubEnv = pkgs.python3.withPackages (
         p: with p; [

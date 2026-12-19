@@ -4,7 +4,7 @@
   ...
 }:
 let
-  idmDomain = "testing-idm.fogbox.uk";
+  idmDomain = "idm.fogbox.uk";
   proxyDomain = "idm-proxy.fogbox.uk";
 
   cfg = config.homelab.services.oauth2proxy;

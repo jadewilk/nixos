@@ -129,7 +129,7 @@ in
 
   homelab.services.kanidm = {
     enable = true;
-    domain = "testing-idm.fogbox.uk";
+    domain = "idm.fogbox.uk";
     backupPath = "/var/lib/kanidm/backups";
   };
 

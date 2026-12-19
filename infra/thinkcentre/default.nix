@@ -19,7 +19,7 @@
 
   homelab.services.kanidm = {
     enable = true;
-    domain = "testing-idm.fogbox.uk";
+    domain = "idm.fogbox.uk";
     backupCount = 0;
   };
 }

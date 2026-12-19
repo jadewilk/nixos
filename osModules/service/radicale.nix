@@ -5,7 +5,7 @@
 }:
 let
   cfg = config.homelab.services.radicale;
-  idmDomain = "testing-idm.fogbox.uk";
+  idmDomain = "idm.fogbox.uk";
 in
 {
   options.homelab.services.radicale.enable = lib.mkEnableOption "radicale";

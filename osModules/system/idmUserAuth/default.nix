@@ -18,7 +18,7 @@ in
     };
     idmDomain = lib.mkOption {
       description = "Domain for PAM/NSS authentication";
-      default = "testing-idm.fogbox.uk";
+      default = "idm.fogbox.uk";
       type = lib.types.str;
     };
     allowedGroups = lib.mkOption {

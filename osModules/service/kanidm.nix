@@ -24,7 +24,7 @@ in
     backupCount = lib.mkOption {
       description = "number of kanidm backups to keep. 0 to disable backups";
       type = lib.types.int;
-      default = 5;
+      default = 10;
     };
   };
 
