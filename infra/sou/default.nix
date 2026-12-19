@@ -9,9 +9,18 @@
 
     ../../osModules/services/forgejo
     ../../osModules/services/harmonia
+    ../../osModules/services/immich
   ];
 
   localDef.services.harmonia.ageFile = ../../secrets/harmonia/sou.age;
+
+  localDef.services.immich.domain = "photos.fogbox.uk";
+  fileSystems."/var/lib/immich" = {
+    enable = true;
+    device = "colossus/state/immich";
+    fsType = "zfs";
+    options = [ "zfsutil" ]; # removes need for dataset to have a legacy mountpoint
+  };
 
   networking.hostId = "9e09d7d7"; # needed for zfs
 

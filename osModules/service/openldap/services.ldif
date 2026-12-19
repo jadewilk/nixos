@@ -53,3 +53,10 @@ uid: versioncontrol
 mail: versioncontrol@services.fogbox.uk
 sn: versioncontrol
 cn: versioncontrol
+
+dn: uid=immich,ou=users,dc=ldap,dc=fogbox,dc=uk
+objectClass: inetOrgPerson
+uid: immich
+mail: photos@services.fogbox.uk
+sn: immich
+cn: immich

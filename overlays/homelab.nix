@@ -29,8 +29,8 @@
       };
       python314 = prev.python314.override {
         packageOverrides = pFinal: pPrev: {
-          torch = (prev.python313.pkgs.torch.override { vulkanSupport = true; });
-          sklearn-compat = prev.python313.pkgs.callPackage ./sklearn-compat { };
+          torch = (prev.python314.pkgs.torch.override { vulkanSupport = true; });
+          sklearn-compat = prev.python314.pkgs.callPackage ./sklearn-compat { };
         };
       };
     })
