@@ -54,13 +54,15 @@ in
       serviceConfig = {
         LoadCredential = [
           "key.pem:${config.security.acme.certs.${cfg.domain}.directory}/key.pem"
-          "full.pem:${config.security.acme.certs.${cfg.domain}.directory}/full.pem"
+          "fullchain.pem:${config.security.acme.certs.${cfg.domain}.directory}/fullchain.pem"
         ];
       };
     };
 
     # Open ldaps port
-    networking.firewall.allowedTCPPorts = [ 636 ];
+    networking.firewall.interfaces.${config.homelab.routing.interfaces.lan}.allowedTCPPorts = [
+      636
+    ];
 
     services.kanidm = {
       package = pkgs.kanidm_1_12;
@@ -82,7 +84,7 @@ in
         };
 
         tls_key = "/run/credentials/kanidm.service/key.pem";
-        tls_chain = "/run/credentials/kanidm.service/full.pem";
+        tls_chain = "/run/credentials/kanidm.service/fullchain.pem";
       };
     };
   };
