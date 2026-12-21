@@ -114,4 +114,7 @@ in
   # harmonia
   ${s "harmonia/sou"}.publicKeys = [ sou ];
   ${s "harmonia/rdg"}.publicKeys = [ rdg ];
+
+  # stalwart
+  ${s "stalwart/token"}.publicKeys = [ sou ];
 }

@@ -10,7 +10,7 @@
     files.".ldaprc".text = ''
       BASE dc=idm,dc=fogbox,dc=uk
       URI ldaps://idm.fogbox.uk
-      BINDDN cn=idm_admin,dc=idm,dc=fogbox,dc=uk
+      BINDDN spn=idm_admin@idm.fogbox.uk,dc=idm,dc=fogbox,dc=uk
     '';
   };
 }

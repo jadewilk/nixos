@@ -11,8 +11,6 @@ let
   autoConfig = "autoconfig.${domain}";
   webmail_domain = config.homelab.services.email.web;
   mail_selfservice_domain = "selfservice.${config.homelab.tld}";
-  userSuffix = "ou=users,${ldapSuffix}";
-  ldapSuffix = config.services.openldap.settings.children."olcDatabase={1}mdb".attrs.olcSuffix;
   stateDir = "${config.homelab.stateDir}/stalwart-mail";
   credPath = "/run/credentials/stalwart.service";
 in
@@ -53,6 +51,7 @@ in
       "${domain}-ed25519".file = ../../secrets/mail/${"${domain}-ed25519"}.age;
       "${svcDomain}-rsa".file = ../../secrets/mail/${"${svcDomain}-rsa"}.age;
       "${svcDomain}-ed25519".file = ../../secrets/mail/${"${svcDomain}-ed25519"}.age;
+      stalwartToken.file = ../../secrets/stalwart/token.age;
     };
 
     security.acme.certs = {
@@ -82,6 +81,7 @@ in
           "${domain}-ed25519.key:${config.age.secrets."${domain}-ed25519".path}"
           "${svcDomain}-rsa.key:${config.age.secrets."${svcDomain}-rsa".path}"
           "${svcDomain}-ed25519.key:${config.age.secrets."${svcDomain}-ed25519".path}"
+          "stalwartToken:${config.age.secrets.stalwartToken.path}"
         ];
         ReadWritePaths = "${stateDir}";
       };
@@ -365,38 +365,47 @@ in
           ];
         };
 
-        directory.openldap = {
-          type = "ldap";
-          url = "ldaps://ldap.fogbox.uk";
-          base-dn = "${ldapSuffix}";
-          timeout = "30s";
-          tls.enable = true;
-          bind = {
-            enable = true;
-            dn = "uid=mail,${userSuffix}";
-            secret = "%{file:${credPath}/ldapPwd}%";
-            auth = {
+        directory.openldap =
+          let
+            domain = "idm.fogbox.uk";
+            suffix = lib.strings.concatStringsSep "," (
+              map (part: "dc=${part}") (lib.strings.splitString "." domain)
+            );
+            userClass = "class=posixaccount";
+            userClassSuffix = "${userClass},${suffix}";
+          in
+          {
+            type = "ldap";
+            url = "ldaps://${domain}";
+            base-dn = "${suffix}";
+            timeout = "30s";
+            tls.enable = true;
+            bind = {
               enable = true;
-              dn = "uid=?,${userSuffix}";
+              dn = "name=stalwart,${userClassSuffix}";
+              secret = "%{file:${credPath}/stalwartToken}%";
+              auth = {
+                enable = true;
+                dn = "name=?,${userClassSuffix}";
+              };
+            };
+            filter = {
+              name = "(&(${userClass})(name=?))";
+              email = "(&(${userClass})(|(mail=?)(mailAlias=?)(mailList=?)))";
+              verify = "(&(${userClass})(|(mail=*?*)(mailAlias=*?*)))";
+              expand = "(&(${userClass})(mailList=?))";
+              domains = "(&(${userClass})(|(mail=*@?)(mailAlias=*@?)))";
+            };
+            attributes = {
+              name = "name";
+              class = "posixaccount";
+              description = [ "description" ];
+              secret = "userPassword";
+              email = "mail";
+              # groups = [ "memberOf" ];
+              # quota = "diskQuota";
             };
           };
-          filter = {
-            name = "(&(objectClass=inetOrgPerson)(uid=?))";
-            email = "(&(objectClass=inetOrgPerson)(|(mail=?)(mailAlias=?)(mailList=?)))";
-            verify = "(&(objectClass=inetOrgPerson)(|(mail=*?*)(mailAlias=*?*)))";
-            expand = "(&(objectClass=inetOrgPerson)(mailList=?))";
-            domains = "(&(objectClass=inetOrgPerson)(|(mail=*@?)(mailAlias=*@?)))";
-          };
-          attributes = {
-            name = "uid";
-            class = "inetOrgPerson";
-            description = [ "description" ];
-            secret = "userPassword";
-            email = "mail";
-            # groups = [ "memberOf" ];
-            # quota = "diskQuota";
-          };
-        };
 
         tracer = {
           stdout = {

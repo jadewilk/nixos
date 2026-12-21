@@ -6,6 +6,9 @@
 }:
 let
   cfg = config.homelab.services.kanidm;
+  createSuffix =
+    domain:
+    lib.strings.concatStringsSep "," (map (part: "dc=${part}") (lib.strings.splitString "." domain));
 in
 {
   options.homelab.services.kanidm = {
