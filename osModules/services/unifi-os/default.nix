@@ -228,7 +228,14 @@ in
       proxyPass = "https://${unifiControllerIp}:443";
       proxyWebsockets = true;
       recommendedProxySettings = false;
+      # Headers from top level server config copied or they are lost https://gixy.io/plugins/proxy_set_header_redefinition/
       extraConfig = ''
+        proxy_set_header X-Real-IP $remote_addr;
+        proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+        proxy_set_header X-Forwarded-Proto $scheme;
+        proxy_set_header X-Forwarded-Host $host;
+        proxy_set_header X-Forwarded-Server $hostname;
+
         proxy_set_header Host $proxy_host;
         proxy_set_header Origin "";
         proxy_set_header Referer "";
