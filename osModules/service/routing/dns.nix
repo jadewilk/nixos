@@ -108,7 +108,7 @@ in
           serve-expired-ttl-reset = false;
           serve-expired-client-timeout = 0;
 
-          cache-min-ttl = 3600;
+          cache-min-ttl = 14400;
           cache-max-ttl = 86400;
 
           private-address = [

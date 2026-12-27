@@ -130,7 +130,7 @@ in
       age.secrets.desec.file = ../secrets/dns/desec.age;
       homelab = {
         tld = "fogbox.uk";
-        acme.mail = "philip.wilk10@gmail.com";
+        acme.mail = "dev@jadewilk.uk";
       };
     }
     {
