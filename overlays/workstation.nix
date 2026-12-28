@@ -19,5 +19,10 @@
     (final: prev: {
       redisinsight = prev.callPackage ./redisinsight/package.nix { };
     })
+
+    # until https://github.com/NixOS/nixpkgs/pull/606647 hits unstable
+    (final: prev: {
+      intellij-idea = prev.callPackage ./intellij-idea/package.nix { };
+    })
   ];
 }
