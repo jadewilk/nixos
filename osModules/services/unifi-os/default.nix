@@ -5,8 +5,9 @@
   ...
 }:
 let
-  url = "https://fw-download.ubnt.com/data/unifi-os-server/e092-linux-x64-6.0.24-505c8a4f-4ea0-58f5-8d6b-51c934151388.24-x64";
-  hash = "sha256-UhtbpMYnrYpn6EenvJNZJ9uYiSwvkxiKj4j4A98cvNQ=";
+  url = "https://fw-download.ubnt.com/data/unifi-os-server/dfa9-linux-x64-6.0.27-e48ba1cc-6d25-52a0-a95b-bc97d6e517cf.27-x64";
+  hash = "sha256-iYOPyMhERp1TZBLnqFf+srPnMFe8UCgBEzHxYTWrzho=";
+  version = "6.0.27";
   imageFile =
     pkgs.runCommand "image.tar"
       {
@@ -17,7 +18,6 @@ let
       ''
         ${pkgs.unzip}/bin/unzip -p $src image.tar > $out || (($?==1))
       '';
-  version = "6.0.24";
   arch = "linux-x64";
   image = "oci-archive:${imageFile}";
 
