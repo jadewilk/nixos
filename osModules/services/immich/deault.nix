@@ -14,14 +14,39 @@ in
   };
 
   config = {
+    age.secrets.immichOauth2Secret.file = ../../../secrets/immich/oauth2Secret.age;
+    age.secrets.immichSmtpSecret.file = ../../../secrets/immich/smtpSecret.age;
+
     services.immich = {
       enable = true;
       accelerationDevices = null;
+      # reference https://docs.immich.app/install/config-file/
       settings = {
         server.externalDomain = "https://${cfg.domain}";
         ffmpeg.accel = "enabled";
-        # look at https://docs.immich.app/administration/oauth
-        # https://docs.immich.app/administration/email-notification
+        passwordLogin.enabled = false;
+        oauth = {
+          clientId = "immich";
+          clientSecret._secret = config.age.secrets.immichOauth2Secret.path;
+          issuerUrl = "https://idm.fogbox.uk/oauth2/openid/immich";
+          tokenEndpointAuthMethod = "client_secret_post";
+          scope = "openid email profile";
+          signingAlgorithm = "ES256";
+          storageLabelClaim = "sub";
+          roleClaim = "immich_role";
+        };
+        notifications = {
+          enabled = true;
+          from = "photos@services.fogbox.uk";
+          replyTo = "photos@services.fogbox.uk";
+          transport = {
+            host = "fogbox.uk";
+            port = 465;
+            secure = true;
+            username = "immich";
+            password._secret = config.age.secrets.immichSmtpSecret.path;
+          };
+        };
       };
     };
 

@@ -114,4 +114,8 @@ in
   # harmonia
   ${s "harmonia/sou"}.publicKeys = [ sou ];
   ${s "harmonia/rdg"}.publicKeys = [ rdg ];
+
+  # immich
+  ${s "immich/oauth2Secret"}.publicKeys = [ sou ];
+  ${s "immich/smtpSecret"}.publicKeys = [ sou ];
 }
