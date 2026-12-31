@@ -27,6 +27,25 @@ in
         ffmpeg.accel = "qsv";
         passwordLogin.enabled = false;
         passkey.enabled = false;
+        newVersionCheck.enabled = false;
+        machineLearning.clip = {
+          enabled = true;
+          modelName = "ViT-SO400M-16-SigLIP2-384__webli";
+        };
+        job = {
+          backgroundTask.concurrency = 5;
+          faceDetection.concurrency = 100;
+          library.concurrency = 5;
+          metadataExtraction.concurrency = 100;
+          migration.concurrency = 5;
+          notifications.concurrency = 5;
+          ocr.concurrency = 100;
+          search.concurrency = 100;
+          sidecar.concurrency = 5;
+          smartSearch.concurrency = 100;
+          thumbnailGeneration.concurrency = 50;
+          videoConversion.concurrency = 5;
+        };
         oauth = {
           enabled = true;
           clientId = "immich";
