@@ -16,7 +16,7 @@ in
   };
 
   config = {
-    age.secrets.forgejo-mailer = {
+    age.secrets.forgejoMailer = {
       file = ../../../secrets/forgejo/mailer.age;
       mode = "400";
       owner = "forgejo";
@@ -32,7 +32,7 @@ in
       lfs.enable = true;
       database.type = "postgres";
       dump.enable = true;
-      secrets.mailer.PASSWD = config.age.secrets.forgejo-mailer.path;
+      secrets.mailer.PASSWD = config.age.secrets.forgejoMailer.path;
       settings = {
         server = {
           PROTOCOL = "fcgi+unix";
@@ -41,7 +41,17 @@ in
           SSH_PORT = 22;
         };
         service = {
-          DISABLE_REGISTRATION = true;
+          DISABLE_REGISTRATION = false;
+          ALLOW_ONLY_EXTERNAL_REGISTRATION = true;
+          ENABLE_INTERNAL_SIGNIN = false;
+          ENABLE_BASIC_AUTHENTICATION = false;
+        };
+        oauth2_client = {
+          OPENID_CONNECT_SCOPES = "email profile ssh_publickeys";
+          UPDATE_AVATAR = true;
+          REGISTER_EMAIL_CONFIRM = true;
+          ENABLE_AUTO_REGISTRATION = true;
+          USERNAME = "preferred_username";
         };
         actions = {
           ENABLED = true;
